@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Looped by Sri — Handmade Crochet</title>
+<meta name="description" content="Looped by Sri — a one-woman crochet studio. Cardigans, amigurumi, bags and bouquets, hooked by hand and made to order.">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='26' fill='%23BF4E24'/><path d='M8 28c14 9 32-10 48 2M10 42c13 7 28-7 44 3M24 9c-4 15 2 32 18 46' stroke='%23FAF3E7' stroke-width='4' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+<!-- ═══════════ HOW TO USE YOUR OWN IMAGES ═══════════
+     1. LOGO  → save the logo image you attached as "logo.png" in the same
+        folder as this file (it appears in the header, menu & footer).
+     2. PHOTOS → every <img> marked with "REPLACE" below uses a placeholder.
+        Swap the src with your real work photos, e.g. src="photos/cardigan.jpg" -->
+<style>
+/* ============ design tokens ============ */
+:root{
+  --cream:#FAF3E7;
+  --paper:#FFFDF6;
+  --ink:#312419;
+  --ink-soft:#75604F;
+  --rust:#BF4E24;
+  --rust-deep:#96381A;
+  --blush:#F2D9C3;
+  --sage:#7E8D6F;
+  --gold:#D9A441;
+  --line-dash:2px dashed rgba(191,78,36,.45);
+}
+
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  overflow-x:clip;
+  font-family:"Karla",sans-serif;
+  font-size:17px;line-height:1.65;
+  color:var(--ink);
+  background-color:var(--cream);
+  background-image:radial-gradient(rgba(49,36,25,.055) 1px,transparent 1.4px);
+  background-size:22px 22px;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--rust);color:#FFF6EA}
+:focus-visible{outline:3px dashed var(--rust);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Fraunces",serif;font-optical-sizing:auto;text-wrap:balance;line-height:1.08}
+section{scroll-margin-top:96px}
+
+/* invisible fixed anchor — the target of every "close" link, so the page never jumps */
+.off{position:fixed;top:0;left:0;width:1px;height:1px}
+
+/* ============ shared pieces ============ */
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.76rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--rust-deep)}
+.eyebrow::before{content:"";width:36px;border-top:3px dotted var(--rust)}
+
+.section{max-width:1160px;margin-inline:auto;padding:clamp(4rem,9vw,7.5rem) clamp(1.25rem,4vw,3rem)}
+.sec-head{max-width:640px;margin-bottom:clamp(2.2rem,5vw,3.5rem)}
+.sec-head h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:600;margin:.7rem 0 .8rem}
+.sec-head h2 em{color:var(--rust);font-style:italic}
+.sec-head p{color:var(--ink-soft)}
+
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.55rem;border-radius:999px;border:2px solid var(--ink);font-family:"Karla",sans-serif;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--rust);color:#FFF6EA}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.light{background:var(--cream);color:var(--ink);box-shadow:4px 4px 0 rgba(49,36,25,.35)}
+.btn.light:hover{box-shadow:6px 6px 0 rgba(49,36,25,.35)}
+.btn.light:active{box-shadow:1px 1px 0 rgba(49,36,25,.35)}
+
+/* ============ header ============ */
+.site-header{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem clamp(1.25rem,4vw,3rem);background:rgba(250,243,231,.87);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:var(--line-dash)}
+.brand{display:flex;align-items:center;gap:.75rem}
+.logo{width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px dashed var(--rust);padding:3px;background:var(--paper)}
+.brand-name{font-family:"Fraunces",serif;font-weight:700;font-size:1.22rem;letter-spacing:-.01em;white-space:nowrap}
+.brand-name em{font-weight:500;font-style:italic;color:var(--rust)}
+
+.nav{display:flex;align-items:center;gap:1.9rem}
+.nav a{position:relative;font-weight:700;font-size:.92rem;letter-spacing:.05em;transition:color .2s}
+.nav a:hover{color:var(--rust-deep)}
+.nav a:not(.nav-ig)::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:3px;background:repeating-linear-gradient(90deg,var(--rust) 0 6px,transparent 6px 11px);transition:right .25s ease}
+.nav a:not(.nav-ig):hover::after{right:0}
+.nav-ig{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px dashed var(--rust);color:var(--rust-deep);transition:.2s}
+.nav-ig svg{width:19px;height:19px}
+.nav-ig:hover{background:var(--rust);color:#FFF6EA;border-style:solid;transform:rotate(-8deg)}
+
+.burger{display:none;place-items:center;width:46px;height:46px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.burger svg{width:22px;height:22px}
+.burger:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+/* ============ mobile menu (:target — no JS) ============ */
+.menu{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;justify-content:center;padding:5.5rem clamp(1.4rem,7vw,3.5rem) 2.5rem;background:#2A1E15;color:var(--cream);opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+.menu:target{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}
+.menu-close{position:absolute;top:1.1rem;right:1.2rem;width:48px;height:48px;display:grid;place-items:center;border:2px dashed rgba(250,243,231,.55);border-radius:50%;color:var(--cream);transition:.25s}
+.menu-close svg{width:20px;height:20px}
+.menu-close:hover{transform:rotate(90deg);color:var(--gold);border-color:var(--gold)}
+.menu-top{position:absolute;top:1.35rem;left:1.4rem;display:flex;align-items:center;gap:.7rem}
+.menu-top .logo{border-color:var(--gold)}
+.menu-top span{font-family:"Fraunces",serif;font-weight:700;font-size:1.1rem}
+.menu-nav{display:flex;flex-direction:column}
+.m-link{display:flex;align-items:baseline;gap:1.1rem;padding:1.05rem .2rem;border-bottom:2px dashed rgba(250,243,231,.2);color:var(--cream);font-family:"Fraunces",serif;font-weight:600;font-size:clamp(1.85rem,7.5vw,2.6rem);line-height:1.1;opacity:0;transform:translateX(-18px);transition:opacity .3s ease,transform .3s ease,padding .25s ease,color .25s ease}
+.m-link small{font-family:"Karla",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.22em;color:var(--gold)}
+.m-link:hover{padding-left:.7rem;color:#FFC9A3}
+.m-ig{display:inline-flex;align-items:center;gap:.6rem;align-self:flex-start;margin-top:1.9rem;padding:.7rem 1.3rem;border:2px solid rgba(250,243,231,.5);border-radius:999px;font-size:1rem;font-weight:700;color:var(--cream);opacity:0;transform:translateX(-18px);transition:opacity .3s,transform .3s,background .2s,color .2s}
+.m-ig svg{width:18px;height:18px}
+.m-ig:hover{background:var(--cream);color:var(--ink)}
+.menu-note{margin-top:auto;padding-top:1.6rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,243,231,.5);opacity:0;transition:opacity .4s .3s}
+.menu:target .m-link,.menu:target .m-ig{opacity:1;transform:none}
+.menu:target .menu-note{opacity:1}
+.menu:target .m-link:nth-child(1){transition-delay:.06s}
+.menu:target .m-link:nth-child(2){transition-delay:.12s}
+.menu:target .m-link:nth-child(3){transition-delay:.18s}
+.menu:target .m-link:nth-child(4){transition-delay:.24s}
+.menu:target .m-ig{transition-delay:.32s}
+
+/* lock page scroll while an overlay is open */
+html:has(.menu:target),html:has(.lb:target){overflow:hidden}
+
+/* ============ hero ============ */
+.hero{max-width:1160px;margin-inline:auto;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:clamp(3rem,7vw,5.5rem) clamp(1.25rem,4vw,3rem) clamp(4rem,8vw,6rem)}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);font-weight:620;letter-spacing:-.02em;margin:.9rem 0 1.1rem}
+.hero h1 em{position:relative;font-style:italic;color:var(--rust);white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:2%;right:2%;bottom:.04em;height:.11em;background:repeating-linear-gradient(90deg,var(--gold) 0 9px,transparent 9px 15px);border-radius:3px}
+.lead{color:var(--ink-soft);font-size:1.12rem;max-width:33rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.status{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.7rem;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+.dot{position:relative;width:9px;height:9px;border-radius:50%;background:var(--sage);flex:none}
+.dot::after{content:"";position:absolute;inset:-4px;border:2px solid var(--sage);border-radius:50%;opacity:0;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.45);opacity:.9}70%,100%{transform:scale(1.1);opacity:0}}
+
+.hero-art{position:relative;display:grid;place-items:center;min-height:440px}
+.blob{position:absolute;width:min(500px,92%);aspect-ratio:1;background:var(--blush);border-radius:57% 43% 51% 49%/45% 55% 45% 55%;animation:blob 13s ease-in-out infinite alternate}
+@keyframes blob{to{border-radius:44% 56% 43% 57%/55% 43% 57% 45%}}
+.hoop{position:relative;z-index:1;width:min(380px,80vw);aspect-ratio:1;border-radius:50%;border:14px solid var(--gold);box-shadow:0 0 0 2px var(--ink),0 26px 46px -24px rgba(49,36,25,.5);transform:rotate(2deg);animation:hoop-in .9s cubic-bezier(.2,.7,.25,1.15) .15s backwards}
+@keyframes hoop-in{from{opacity:0;transform:scale(.86) rotate(-5deg)}}
+.hoop img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hoop::before{content:"";position:absolute;inset:-36px;border:2px dashed rgba(191,78,36,.5);border-radius:50%;animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.hoop-stitch{position:absolute;inset:8px;border:2px dashed rgba(255,246,234,.85);border-radius:50%;pointer-events:none}
+.screw{position:absolute;top:-27px;left:50%;transform:translateX(-50%);width:32px;height:22px;background:var(--gold);border:2px solid var(--ink);border-radius:6px;z-index:2}
+.screw::after{content:"";position:absolute;top:4px;bottom:4px;left:50%;width:2px;background:rgba(49,36,25,.55);transform:translateX(-50%)}
+.yarn{position:absolute;z-index:2;left:5%;bottom:8%;width:clamp(74px,9vw,104px);filter:drop-shadow(0 10px 14px rgba(49,36,25,.25));animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(7deg)}}
+.thread{position:absolute;z-index:0;left:0;bottom:0;width:100%;height:46%;pointer-events:none}
+.thread path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.4s ease .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.hero-copy>*{animation:pop .7s cubic-bezier(.2,.7,.2,1) backwards}
+.hero-copy>:nth-child(2){animation-delay:.07s}
+.hero-copy>:nth-child(3){animation-delay:.14s}
+.hero-copy>:nth-child(4){animation-delay:.21s}
+.hero-copy>:nth-child(5){animation-delay:.28s}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}}
+
+/* ============ tilted marquee band ============ */
+.band{background:var(--rust);color:#FFF6EA;border-top:2px dashed rgba(255,246,234,.55);border-bottom:2px dashed rgba(255,246,234,.55);transform:rotate(-1.4deg);width:104vw;margin-left:-2vw;overflow:hidden;margin-top:1rem}
+.band-track{display:flex;width:max-content;animation:slide 28s linear infinite}
+.band:hover .band-track{animation-play-state:paused}
+.band-set{display:flex;align-items:center;gap:2.4rem;padding:.95rem 2.4rem .95rem 0}
+.band-set span{font-size:.85rem;font-weight:800;letter-spacing:.18em;white-space:nowrap}
+.band-set svg{width:15px;height:15px;flex:none;opacity:.85}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ============ works gallery (masonry) ============ */
+.board{columns:3 250px;column-gap:1.7rem}
+.piece{display:block;position:relative;break-inside:avoid;margin-bottom:1.7rem;transition:transform .3s ease}
+.piece:nth-child(3n+1){transform:rotate(-1.3deg)}
+.piece:nth-child(3n+2){transform:rotate(1deg)}
+.piece:nth-child(3n){transform:rotate(-.5deg)}
+.piece:hover{transform:rotate(0) translateY(-5px)}
+.piece::before{content:"";position:absolute;top:-11px;left:50%;z-index:2;width:78px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(217,164,65,.55);border-radius:2px;box-shadow:0 2px 5px rgba(49,36,25,.15)}
+.piece:nth-child(even)::before{transform:translateX(-50%) rotate(3deg)}
+.piece .card{background:var(--paper);border:1px solid rgba(49,36,25,.1);padding:10px;box-shadow:0 16px 34px -20px rgba(49,36,25,.45)}
+.ph{overflow:hidden}
+.ph img{width:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.piece:hover .ph img{transform:scale(1.05)}
+.piece figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;padding:.75rem .25rem .3rem}
+.piece .t{font-family:"Fraunces",serif;font-weight:600;font-size:1.04rem;line-height:1.25}
+.piece .tag{flex:none;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rust-deep)}
+.after-note{text-align:center;margin-top:3.2rem;color:var(--ink-soft)}
+.after-note a{color:var(--rust-deep);font-weight:800;border-bottom:3px dotted var(--rust)}
+.after-note a:hover{color:var(--rust)}
+
+/* ============ lightbox (:target — no JS) ============ */
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:1.4rem;visibility:hidden;opacity:0;transition:opacity .3s ease,visibility 0s .3s}
+.lb:target{visibility:visible;opacity:1;transition:opacity .3s ease}
+.lb-bg{position:absolute;inset:0;background:rgba(34,23,15,.8);cursor:zoom-out}
+.lb-card{position:relative;background:var(--paper);padding:12px;border:1px solid rgba(49,36,25,.18);max-width:min(760px,94vw);box-shadow:0 40px 90px -30px rgba(0,0,0,.6);transform:scale(.93) rotate(-1.5deg);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lb:target .lb-card{transform:none}
+.lb-card img{max-width:100%;max-height:66vh;width:auto;margin-inline:auto;border:1px solid rgba(49,36,25,.08)}
+.lb-cap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem .2rem .55rem}
+.lb-cap .t{font-family:"Fraunces",serif;font-weight:600;font-size:1.15rem}
+.lb-cap .tag{font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rust-deep)}
+.lb-dm{display:block;text-align:center;padding:.7rem .2rem .15rem;border-top:2px dashed rgba(191,78,36,.35);font-size:.9rem;font-weight:700;color:var(--rust-deep)}
+.lb-dm:hover{color:var(--rust)}
+.lb-x{position:absolute;top:-17px;right:-15px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--rust);color:#FFF6EA;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:.2s}
+.lb-x svg{width:17px;height:17px}
+.lb-x:hover{transform:rotate(90deg);background:var(--rust-deep)}
+
+/* ============ about ============ */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.polaroid{position:relative;align-self:center;background:var(--paper);border:1px solid rgba(49,36,25,.1);padding:14px 14px 10px;box-shadow:0 22px 44px -22px rgba(49,36,25,.5);transform:rotate(-2.4deg);transition:transform .35s ease}
+.polaroid:hover{transform:rotate(.5deg) scale(1.015)}
+.polaroid::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:28px;transform:translateX(-50%) rotate(-4deg);background:rgba(126,141,111,.45);border-radius:2px;box-shadow:0 2px 5px rgba(49,36,25,.15)}
+.polaroid img{border:1px solid rgba(49,36,25,.08)}
+.polaroid figcaption{font-family:"Fraunces",serif;font-style:italic;text-align:center;padding:.75rem 0 .3rem;color:var(--ink-soft)}
+.about-copy h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:600;margin:.7rem 0 1.2rem}
+.about-copy h2 em{color:var(--rust);font-style:italic}
+.about-copy p{color:var(--ink-soft);margin-bottom:1.1rem;max-width:52ch}
+.sig{font-family:"Fraunces",serif;font-style:italic;font-size:1.7rem;color:var(--rust);margin-top:.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.7rem 1.8rem;list-style:none;margin-top:1.9rem;padding-top:1.6rem;border-top:2px dashed rgba(191,78,36,.4)}
+.facts li{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:.95rem}
+.facts svg{width:14px;height:14px;color:var(--rust);flex:none}
+
+/* ============ process timeline ============ */
+.steps{position:relative;max-width:780px}
+.steps::before{content:"";position:absolute;left:28px;top:14px;bottom:14px;border-left:3px dashed rgba(191,78,36,.4)}
+.step{position:relative;display:grid;grid-template-columns:58px 1fr;gap:1.5rem;padding:1.2rem 0}
+.step-ic{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:var(--paper);border:2px dashed var(--rust);display:grid;place-items:center;color:var(--rust-deep)}
+.step-ic svg{width:26px;height:26px}
+.step .no{display:block;font-size:.7rem;font-weight:800;letter-spacing:.22em;color:var(--rust);margin-bottom:.15rem}
+.step h3{font-size:1.4rem;font-weight:600;margin-bottom:.35rem}
+.step p{color:var(--ink-soft);max-width:52ch}
+@media(min-width:760px){.step:nth-child(even){margin-left:clamp(2rem,7vw,5rem)}}
+
+/* ============ scalloped edges + CTA ============ */
+.edge{height:20px;background:radial-gradient(circle at 20px 0,var(--rust) 17px,transparent 18px) 0 0/40px 20px repeat-x}
+.edge.flip{background:radial-gradient(circle at 20px 20px,var(--rust) 17px,transparent 18px) 0 0/40px 20px repeat-x}
+.cta{background:var(--rust);color:#FFF6EA;text-align:center;padding:clamp(3.6rem,8vw,6.5rem) clamp(1.25rem,4vw,3rem)}
+.cta .dot{background:#FFF6EA}
+.cta .dot::after{border-color:#FFF6EA}
+.badge{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1.2rem;border:2px dashed rgba(255,246,234,.65);border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.8rem}
+.cta h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:620;letter-spacing:-.015em}
+.cta h2 em{font-style:italic;color:#FFDFB5}
+.cta p{max-width:46ch;margin:1rem auto 2.3rem;color:rgba(255,246,234,.88);font-size:1.08rem}
+.cta .note{display:block;margin-top:1.5rem;font-size:.88rem;font-style:italic;color:rgba(255,246,234,.65)}
+
+/* ============ footer + back-to-top ============ */
+.site-footer{max-width:1160px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2.5rem;padding:2.6rem clamp(1.25rem,4vw,3rem) 3.4rem;color:var(--ink-soft);font-size:.92rem}
+.brand.small .logo{width:38px;height:38px}
+.brand.small .brand-name{font-size:1.02rem}
+.foot-ig{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;color:var(--rust-deep);border-bottom:3px dotted var(--rust);padding-bottom:2px}
+.foot-ig svg{width:17px;height:17px}
+.foot-ig:hover{color:var(--rust)}
+.to-top{position:fixed;right:1.15rem;bottom:1.15rem;z-index:70;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--cream);border:2px solid var(--ink);box-shadow:0 12px 26px -12px rgba(0,0,0,.5);transition:background .2s,transform .2s,opacity .3s}
+.to-top svg{width:19px;height:19px}
+.to-top:hover{background:var(--rust);transform:translateY(-4px)}
+html:has(.menu:target) .to-top,html:has(.lb:target) .to-top{animation:none;opacity:0;pointer-events:none}
+
+/* ============ scroll-driven reveals (progressive enhancement) ============ */
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@supports (animation-timeline:view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 5% entry 60%}
+}
+@supports (animation-timeline:scroll()){
+  .to-top{animation:fadein linear both;animation-timeline:scroll();animation-range:0 300px}
+}
+
+/* ============ responsive ============ */
+@media(max-width:859px){
+  .nav{display:none}
+  .burger{display:grid}
+}
+@media(min-width:860px){
+  .menu{display:none} /* desktop always uses the inline nav */
+}
+@media(max-width:920px){
+  .hero{grid-template-columns:1fr;padding-top:2.5rem}
+  .hero-art{min-height:0;margin-top:1.5rem}
+  .hoop{width:min(340px,74vw)}
+  .about-grid{grid-template-columns:1fr}
+  .polaroid{max-width:420px;margin-inline:auto}
+}
+
+/* ============ reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .thread path{stroke-dashoffset:0;animation:none}
+  @supports (animation-timeline:view()){.reveal{animation:none}}
+  @supports (animation-timeline:scroll()){.to-top{animation:none}}
+}
+</style>
+</head>
+<body>
+
+<span id="off" class="off" aria-hidden="true"></span>
+
+<!-- ═══ header ═══ -->
+<header class="site-header">
+  <a class="brand" href="#top">
+    <!-- REPLACE: save your attached logo as "logo.png" beside this file -->
+    <img class="logo" src="logo1.png" alt="Looped by Sri logo">
+    <span class="brand-name">Looped <em>by Sri</em></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#works">Works</a>
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+    <a class="nav-ig" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </nav>
+  <a class="burger" href="#menu" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </a>
+</header>
+
+<!-- ═══ mobile menu (pure CSS :target) ═══ -->
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <a class="menu-close" href="#off" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </a>
+  <div class="menu-top">
+    <!-- REPLACE: same logo file -->
+    <img class="logo" src="logo1.png" alt="">
+    <span>Looped by Sri</span>
+  </div>
+  <nav class="menu-nav" aria-label="Mobile">
+    <a class="m-link" href="#works"><small>01</small>Works</a>
+    <a class="m-link" href="#about"><small>02</small>About</a>
+    <a class="m-link" href="#process"><small>03</small>Process</a>
+    <a class="m-link" href="#contact"><small>04</small>Contact</a>
+  </nav>
+  <a class="m-ig" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg>
+    @loopedbysri
+  </a>
+  <p class="menu-note">handmade crochet · made to order</p>
+</div>
+
+<main>
+  <!-- ═══ hero ═══ -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <span class="eyebrow">Handmade crochet studio</span>
+      <h1>Soft things, made <em>slowly</em>.</h1>
+      <p class="lead">Looped by Sri is a one-woman crochet studio. Cardigans, amigurumi, bags and bouquets — every piece hooked by hand, one loop at a time, and made to order just for you.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="#works">Browse the works</a>
+        <a class="btn ghost" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg>
+          Order on Instagram
+        </a>
+      </div>
+      <p class="status"><span class="dot"></span>Custom orders open — DMs welcome</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="false">
+      <div class="blob" aria-hidden="true"></div>
+      <div class="hoop">
+        <span class="screw" aria-hidden="true"></span>
+        <!-- REPLACE: hero photo of your crochet work, e.g. src="photos/hero.jpg" -->
+        <img src="https://picsum.photos/seed/hooploop/900/900.jpg" alt="Close-up of a handmade crochet piece stretched in an embroidery hoop">
+        <span class="hoop-stitch" aria-hidden="true"></span>
+      </div>
+      <svg class="thread" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M28 200 C 120 240, 200 150, 300 185 C 400 220, 470 130, 585 165" pathLength="1000" stroke="#BF4E24" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>
+      </svg>
+      <svg class="yarn" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M88 84c8 8 15 17 19 29" stroke="#BF4E24" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="55" cy="55" r="42" fill="#BF4E24"/>
+        <path d="M17 48c23 15 50-16 77 3" stroke="#FAF3E7" stroke-width="5" stroke-linecap="round"/>
+        <path d="M20 70c20 11 45-11 71 4" stroke="#FAF3E7" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <path d="M38 20c-7 23 3 47 27 70" stroke="#FAF3E7" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <path d="M55 97c-2-14 1-27 8-38" stroke="#FAF3E7" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══ marquee band ═══ -->
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <div class="band-set">
+        <span>Made to order</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+        <span>Hooked by hand</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+        <span>Cotton · bamboo · acrylic</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+        <span>One of a kind</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+      </div>
+      <div class="band-set">
+        <span>Made to order</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+        <span>Hooked by hand</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+        <span>Cotton · bamboo · acrylic</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+        <span>One of a kind</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ works ═══ -->
+  <section id="works">
+    <div class="section">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The gallery</span>
+        <h2>Recent loops off the <em>hook</em></h2>
+        <p>Every piece here is one of one and already found a home. Tap any work to see it up close.</p>
+      </div>
+
+      <div class="board reveal">
+        <a class="piece" href="#w1">
+          <span class="card">
+            <span class="ph"><!-- REPLACE with your photo --><img src="https://picsum.photos/seed/sunburst/800/1000.jpg" alt="Sunburst granny cardigan" loading="lazy"></span>
+            <figure><figcaption><span class="t">Sunburst granny cardigan</span><span class="tag">Wearable</span></figcaption></figure>
+          </span>
+        </a>
+        <a class="piece" href="#w2">
+          <span class="card">
+            <span class="ph"><!-- REPLACE --><img src="https://picsum.photos/seed/cloudblanket/800/620.jpg" alt="Cloud-soft baby blanket" loading="lazy"></span>
+            <figure><figcaption><span class="t">Cloud-soft baby blanket</span><span class="tag">Nursery</span></figcaption></figure>
+          </span>
+        </a>
+        <a class="piece" href="#w3">
+          <span class="card">
+            <span class="ph"><!-- REPLACE --><img src="https://picsum.photos/seed/bunnies/800/1050.jpg" alt="Amigurumi bunny pair" loading="lazy"></span>
+            <figure><figcaption><span class="t">Amigurumi bunny pair</span><span class="tag">Amigurumi</span></figcaption></figure>
+          </span>
+        </a>
+        <a class="piece" href="#w4">
+          <span class="card">
+            <span class="ph"><!-- REPLACE --><img src="https://picsum.photos/seed/markettote/800/700.jpg" alt="Textured market tote" loading="lazy"></span>
+            <figure><figcaption><span class="t">Every-day market tote</span><span class="tag">Bags</span></figcaption></figure>
+          </span>
+        </a>
+        <a class="piece" href="#w5">
+          <span class="card">
+            <span class="ph"><!-- REPLACE --><img src="https://picsum.photos/seed/tulips/800/980.jpg" alt="Crochet tulip bouquet" loading="lazy"></span>
+            <figure><figcaption><span class="t">Forever-tulip bouquet</span><span class="tag">Bouquets</span></figcaption></figure>
+          </span>
+        </a>
+        <a class="piece" href="#w6">
+          <span class="card">
+            <span class="ph"><!-- REPLACE --><img src="https://picsum.photos/seed/beanie/800/640.jpg" alt="Chunky ribbed beanie" loading="lazy"></span>
+            <figure><figcaption><span class="t">Chunky ribbed beanie</span><span class="tag">Winter</span></figcaption></figure>
+          </span>
+        </a>
+      </div>
+
+      <p class="after-note reveal">See something you love? <a href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">DM me on Instagram</a> and I'll hook a version of it for you.</p>
+
+      <!-- lightboxes -->
+      <div class="lb" id="w1" role="dialog" aria-label="Sunburst granny cardigan">
+        <a class="lb-bg" href="#off" aria-label="Close"></a>
+        <figure class="lb-card">
+          <img src="https://picsum.photos/seed/sunburst/1200/1500.jpg" alt="Sunburst granny cardigan, enlarged">
+          <div class="lb-cap"><span class="t">Sunburst granny cardigan</span><span class="tag">Wearable</span></div>
+          <a class="lb-dm" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">Want one like this? DM me on Instagram ↗</a>
+          <a class="lb-x" href="#off" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+        </figure>
+      </div>
+      <div class="lb" id="w2" role="dialog" aria-label="Cloud-soft baby blanket">
+        <a class="lb-bg" href="#off" aria-label="Close"></a>
+        <figure class="lb-card">
+          <img src="https://picsum.photos/seed/cloudblanket/1200/930.jpg" alt="Cloud-soft baby blanket, enlarged">
+          <div class="lb-cap"><span class="t">Cloud-soft baby blanket</span><span class="tag">Nursery</span></div>
+          <a class="lb-dm" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">Want one like this? DM me on Instagram ↗</a>
+          <a class="lb-x" href="#off" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+        </figure>
+      </div>
+      <div class="lb" id="w3" role="dialog" aria-label="Amigurumi bunny pair">
+        <a class="lb-bg" href="#off" aria-label="Close"></a>
+        <figure class="lb-card">
+          <img src="https://picsum.photos/seed/bunnies/1200/1575.jpg" alt="Amigurumi bunny pair, enlarged">
+          <div class="lb-cap"><span class="t">Amigurumi bunny pair</span><span class="tag">Amigurumi</span></div>
+          <a class="lb-dm" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">Want one like this? DM me on Instagram ↗</a>
+          <a class="lb-x" href="#off" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+        </figure>
+      </div>
+      <div class="lb" id="w4" role="dialog" aria-label="Every-day market tote">
+        <a class="lb-bg" href="#off" aria-label="Close"></a>
+        <figure class="lb-card">
+          <img src="https://picsum.photos/seed/markettote/1200/1050.jpg" alt="Every-day market tote, enlarged">
+          <div class="lb-cap"><span class="t">Every-day market tote</span><span class="tag">Bags</span></div>
+          <a class="lb-dm" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">Want one like this? DM me on Instagram ↗</a>
+          <a class="lb-x" href="#off" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+        </figure>
+      </div>
+      <div class="lb" id="w5" role="dialog" aria-label="Forever-tulip bouquet">
+        <a class="lb-bg" href="#off" aria-label="Close"></a>
+        <figure class="lb-card">
+          <img src="https://picsum.photos/seed/tulips/1200/1470.jpg" alt="Forever-tulip bouquet, enlarged">
+          <div class="lb-cap"><span class="t">Forever-tulip bouquet</span><span class="tag">Bouquets</span></div>
+          <a class="lb-dm" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">Want one like this? DM me on Instagram ↗</a>
+          <a class="lb-x" href="#off" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+        </figure>
+      </div>
+      <div class="lb" id="w6" role="dialog" aria-label="Chunky ribbed beanie">
+        <a class="lb-bg" href="#off" aria-label="Close"></a>
+        <figure class="lb-card">
+          <img src="https://picsum.photos/seed/beanie/1200/960.jpg" alt="Chunky ribbed beanie, enlarged">
+          <div class="lb-cap"><span class="t">Chunky ribbed beanie</span><span class="tag">Winter</span></div>
+          <a class="lb-dm" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">Want one like this? DM me on Instagram ↗</a>
+          <a class="lb-x" href="#off" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ about ═══ -->
+  <section id="about">
+    <div class="section about-grid">
+      <figure class="polaroid">
+        <!-- REPLACE: a photo of you working, e.g. src="photos/studio.jpg" -->
+        <img src="https://picsum.photos/seed/studioloop/700/840.jpg" alt="Sri working on a crochet project in the studio" loading="lazy">
+        <figcaption>the studio — probably mid-row</figcaption>
+      </figure>
+      <div class="about-copy reveal">
+        <span class="eyebrow">The maker</span>
+        <h2>Hi, I'm <em>Sri</em>.</h2>
+        <p>I picked up a crochet hook in 2020, looking for something to do with my hands while the world slowed down. Somewhere between my first wobbly chain and a cardigan I now wear every week, Looped by Sri was born.</p>
+        <p>Everything you see here is hooked by me, at home — usually with a podcast on, always with a cup of chai going cold beside me. I work in cotton, bamboo and buttery-soft acrylic, and I don't call a piece finished until I'd happily gift it to my own people.</p>
+        <p class="sig">— Sri</p>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>Hooking since 2020</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>400+ orders shipped</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>Cotton · bamboo · acrylic</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>One very strict QC cat</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ process ═══ -->
+  <section id="process">
+    <div class="section">
+      <div class="sec-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>From DM to <em>doorstep</em></h2>
+        <p>No forms, no fuss — the whole order happens over Instagram.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="13.5" rx="3"/><path d="m6.5 8.5 5.5 4 5.5-4"/></svg></span>
+          <div><span class="no">Step 01</span><h3>Say hello</h3><p>DM me with your idea — a cardigan you saw, a colour you love, or just "surprise me".</p></div>
+        </div>
+        <div class="step reveal">
+          <span class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M4.8 8.2c4 2.6 8.2-2.4 11.2 1.4M5 13.4c4-2.2 7.6 2.2 10.8-.6M17.5 17.5 21 21"/></svg></span>
+          <div><span class="no">Step 02</span><h3>Yarn &amp; palette</h3><p>We pick colours and yarn together. I send swatch photos before a single loop is pulled.</p></div>
+        </div>
+        <div class="step reveal">
+          <span class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 21V9.5c0-3.2 1.9-5.5 4.6-5.5 1.9 0 3.1 1.3 3.1 2.9s-1.2 2.8-3 2.8"/><path d="M10.5 21h6"/></svg></span>
+          <div><span class="no">Step 03</span><h3>Hooking away</h3><p>I hook your piece by hand. Small orders take a few days, big ones a couple of weeks — you get progress pics along the way.</p></div>
+        </div>
+        <div class="step reveal">
+          <span class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2"/><path d="M3.5 11.5h17M12 11.5v8.5M9 7.5 10.5 4h3L15 7.5"/></svg></span>
+          <div><span class="no">Step 04</span><h3>Wrapped &amp; shipped</h3><p>Finished, blocked, wrapped in tissue and sent to your door — with a handwritten note inside.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ contact CTA ═══ -->
+  <div class="edge" aria-hidden="true"></div>
+  <section id="contact" class="cta">
+    <div class="badge"><span class="dot"></span>Custom orders open</div>
+    <h2>Let's make something <em>soft</em>.</h2>
+    <p>The fastest way to reach me is a DM on Instagram — questions, custom ideas, colour requests or just yarn talk. My messages are always open.</p>
+    <a class="btn light" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg>
+      DM @loopedbysri
+    </a>
+    <small class="note">I usually reply within a day — the hook comes first, the phone second.</small>
+  </section>
+  <div class="edge flip" aria-hidden="true"></div>
+</main>
+
+<!-- ═══ footer ═══ -->
+<footer class="site-footer">
+  <a class="brand small" href="#top">
+    <!-- REPLACE: same logo file -->
+    <img class="logo" src="logo1.png" alt="Looped by Sri logo">
+    <span class="brand-name">Looped <em>by Sri</em></span>
+  </a>
+  <p>© 2025 Looped by Sri — hooked by hand, one loop at a time.</p>
+  <a class="foot-ig" href="https://www.instagram.com/loopedbysri?xtok=MTMxNDk5MzI2emxyMA==" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg>
+    @loopedbysri
+  </a>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</a>
+
+</body>
+</html>
